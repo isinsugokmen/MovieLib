@@ -1,0 +1,49 @@
+@model MovieLib.Models.Movie
+
+<h1>Movie Details</h1>
+
+<div class="card">
+    <div class="card-body">
+
+        @if (!string.IsNullOrEmpty(Model.PosterPath))
+        {
+            <img src="@Model.PosterPath"
+                 width="250"
+                 class="mb-3" />
+        }
+
+        <h3>@Model.Title</h3>
+
+        <p>
+            <strong>Rating:</strong>
+            ⭐ @Model.Rating / 10
+        </p>
+
+        <p>
+            <strong>Director:</strong>
+            @Model.Director
+        </p>
+
+        <p>
+            <strong>Genre:</strong>
+            @Model.Genre?.Name
+        </p>
+
+        <p>
+            <strong>Duration:</strong>
+            @Model.DurationMinutes min
+        </p>
+
+        <p>
+            <strong>Release Date:</strong>
+            @Model.ReleaseDate.ToShortDateString()
+        </p>
+
+    </div>
+</div>
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Movies
+</a>

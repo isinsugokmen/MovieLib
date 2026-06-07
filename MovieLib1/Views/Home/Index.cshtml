@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "MovieLib Dashboard";
+}
+
+<h1>🎬 MovieLib Dashboard</h1>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-primary shadow-sm">
+            <div class="card-body">
+                <h5>🎬 Movies</h5>
+                <h2>@ViewBag.TotalMovies</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-success shadow-sm">
+            <div class="card-body">
+                <h5>🎭 Genres</h5>
+                <h2>@ViewBag.TotalGenres</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-warning shadow-sm">
+            <div class="card-body">
+                <h5>📌 Watchlist</h5>
+                <h2>@ViewBag.TotalWatchlistItems</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center border-danger shadow-sm">
+            <div class="card-body">
+                <h5>🛒 Orders</h5>
+                <h2>@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<div class="text-center mt-4">
+    <h3>Welcome to MovieLib</h3>
+    <p>Manage movies, ratings, watchlists and orders.</p>
+</div>

@@ -1,0 +1,29 @@
+@model IEnumerable<MovieLib.Models.Genre>
+
+<h3>Genres</h3>
+
+<ul class="list-group">
+
+    <li class="list-group-item">
+        <a asp-controller="Movies"
+           asp-action="Index">
+            All Movies
+        </a>
+    </li>
+
+    @foreach (var genre in Model)
+    {
+        <li class="list-group-item">
+
+            <a asp-controller="Movies"
+               asp-action="Index"
+               asp-route-genreId="@genre.Id">
+
+                @genre.Name
+
+            </a>
+
+        </li>
+    }
+
+</ul>

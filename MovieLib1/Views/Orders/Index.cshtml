@@ -1,0 +1,22 @@
+@model IEnumerable<MovieLib.Models.Order>
+
+<h1>My Orders</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Movie</th>
+        <th>Purchase Date</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td>@order.Movie?.Title</td>
+            <td>@order.PurchasedAt</td>
+        </tr>
+    }
+    </tbody>
+</table>

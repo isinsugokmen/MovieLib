@@ -1,0 +1,56 @@
+@model IEnumerable<MovieLib.Models.WatchlistItem>
+
+<h1>My Watchlist</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Movie</th>
+        <th>Quantity</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Movie?.Title</td>
+            <td>@item.Quantity</td>
+
+            <td>
+
+                <form asp-controller="Orders"
+                      asp-action="Purchase"
+                      method="post"
+                      style="display:inline;">
+
+                    <input type="hidden"
+                           name="movieId"
+                           value="@item.MovieId" />
+
+                    <button type="submit"
+                            class="btn btn-success btn-sm">
+                        Purchase
+                    </button>
+                </form>
+
+                <form asp-action="Remove"
+                      method="post"
+                      style="display:inline;">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@item.Id" />
+
+                    <button type="submit"
+                            class="btn btn-danger btn-sm">
+                        Remove
+                    </button>
+                </form>
+
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

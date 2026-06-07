@@ -1,0 +1,58 @@
+@model MovieLib.Models.Movie
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Director"></label>
+        <input asp-for="Director" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DurationMinutes"></label>
+        <input asp-for="DurationMinutes" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReleaseDate"></label>
+        <input asp-for="ReleaseDate"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rating"></label>
+        <input asp-for="Rating"
+               class="form-control"
+               min="0"
+               max="10"
+               step="0.1" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PosterPath"></label>
+        <input asp-for="PosterPath"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GenreId"></label>
+        <select asp-for="GenreId"
+                asp-items="ViewBag.Genres"
+                class="form-control">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Changes
+    </button>
+
+</form>
